@@ -1,9 +1,16 @@
-import { createBrowserRouter } from "react-router-dom";
+import {createBrowserRouter, useParams} from "react-router-dom";
 import MainContent from "../ContentContainer/ContentContainer";
 import TrangChu from "../pages/TrangChu/TrangChu";
 import Error from "../Error/Error";
 import { tabs } from "../Header/HeaderData";
 import SearchResult from "../pages/SearchResult/SearchResult";
+import CategoryPage from "../components/CategoryPage/CategoryPage";
+
+const Category = ()=>{
+    const {route=''} = useParams();
+    return <CategoryPage key={route} slug={route}></CategoryPage>
+
+};
 
 
 
@@ -28,7 +35,11 @@ export const router = createBrowserRouter([
             {
                 path: '/search-news/:keyword',
                 element: <SearchResult/>
-            }            
+            },{
+                path:':route',
+                element:<Category/>
+            }
+
         ]
     }
 ])
