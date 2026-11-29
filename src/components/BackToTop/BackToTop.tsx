@@ -1,37 +1,57 @@
 import { useEffect, useState } from 'react'
-import style from './BackToTop.module.scss'
 
-const SHOW_AFTER = 300
+const SHOW_AFTER = 350
 
 const BackToTop = () =>
 {
-    const [visible, setVisible] = useState(false)
+    const [isVisible, setIsVisible] = useState<boolean>(false)
 
-    useEffect(() =>
+    const scrollToTop = ()=>
     {
-        const handleScroll = () =>
-        {
-            setVisible(window.scrollY > SHOW_AFTER)
-        }
-
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
-    }, [])
-
-    if (!visible)
-    {
-        return null
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        })
     }
 
+    useEffect(()=>
+    {
+
+        const toggleVisible = ()=>
+        {
+            if(window.scrollY > SHOW_AFTER)
+            {
+                setIsVisible(true)
+            }else setIsVisible(false)
+        }
+
+        window.addEventListener('scroll', toggleVisible, {passive: true})
+
+        return ()=> window.removeEventListener('scroll', toggleVisible)
+    }, [])
+
+
     return (
-        <button
-            type="button"
-            className={style.back_to_top}
-            title="Về đầu trang"
-            onClick={() => window.scrollTo(0, 0)}
-        >
-            <i className="fa-solid fa-arrow-up"></i>
-        </button>
+        <div className="scoll-to-top-btn"
+                style={{
+                    display: isVisible ? 'flex' : 'none',
+                    position: "fixed",
+                    right: "2rem",
+                    bottom: "2rem",
+                    borderRadius: '9999px',
+                    background: '#B30000',
+                    width: '40px',
+                    height: '40px',
+                    padding: '12px',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    color: '#fafafa',
+                    cursor: 'pointer'
+                }}
+                onClick={scrollToTop}
+            >
+                <i className="fa-solid fa-arrow-up-long"></i>
+        </div>
     )
 }
 
