@@ -1,82 +1,41 @@
 import scss from './Footer.module.scss'
+import {useNavigate} from "react-router-dom";
+import {FOOTER_COLUMNS,FOOTER_SOCIAL} from "./FooterData.ts";
 
 
 const Footer = ()=>
 {
+    const navigate = useNavigate();
+    const handleNavigate = (route?:string) => {
+        if(!route){
+            return;
+        }
+        navigate(route);
+        window.scrollTo({top:0,behavior:"smooth"});
+    }
     return (
         <footer className={scss.footer}>
             <div className={scss.footer_header}>
-                <div className={scss.img_container}>
-                    <img src="../../public/assets/imgs/tienphong_logo.webp" alt="" />
+                <div className={scss.img_container} onClick={()=>handleNavigate('/')}>
+                    <img src="../../public/assets/imgs/tienphong_logo.webp" alt="TienPhong" />
                 </div>
                 <h3>cơ quan trung ương của đoàn tncs Hồ Chí Minh</h3>
             </div>
             <div className={scss.footer_body1}>
-                <div className={scss.box}>
-                    <h4>video</h4>
-                    <ul>
-                        <li>Xã hội</li>
-                        <li>Xe</li>
-                        <li>Nhịp sống thủ đô</li>
-                    </ul>
-                </div>
-                <div className={scss.box}>
-                    <h4>Nhật báo</h4>
-                    <ul>
-                        <li>Kinh tế</li>
-                        <li>Văn hóa</li>
-                        <li>Nhịp sống phương nam</li>
-                    </ul>
-                </div>
-                <div className={scss.box}>
-                    <h4>Ảnh</h4>
-                    <ul>
-                        <li>Địa ốc</li>
-                        <li>Giải trí</li>
-                    </ul>
-                </div>
-                <div className={scss.box}>
-                    <h4>Vodcast</h4>
-                    <ul>
-                        <li>Sóng xanh</li>
-                        <li>Giáo dục</li>
-                    </ul>
-                </div>
-                <div className={scss.box}>
-                    <h4>Longform</h4>
-                    <ul>
-                        <li>Sức khỏe</li>
-                        <li>Khoa học</li>
-                    </ul>
-                </div>
-                <div className={scss.box}>
-                    <h4>infographics</h4>
-                    <ul>
-                        <li>Giới trẻ</li>
-                        <li>Hoa hậu</li>
-                    </ul>
-                </div>
-                <div className={scss.box}>
-                    <h4></h4>
-                    <ul>
-                        <li>Pháp luật</li>
-                        <li>Bạn đọc</li>
-                    </ul>
-                </div>
-                <div className={scss.box}>
-                    <h4></h4>
-                    <ul>
-                        <li>Thể thao</li>
-                        <li>Hàng không - du lịch</li>
-                    </ul>
-                </div>
-                <div className={scss.box}>
-                    <h4></h4>
-                    <ul>
-                        <li>Người lính</li>
-                        <li>Thế giới</li>
-                    </ul>
-                </div>
+                {FOOTER_COLUMNS.map((col,index) => (
+                    <div key={index} className={scss.box}>
+                        <h4 className={col.header?.route ?scss.clickable:''} onClick={()=>handleNavigate(col.header?.route)}>
+                            {col.header?.title||''}
+                        </h4>
+                        <ul>
+                            {col.subCategory.map((item)=>(
+                                <li key={item.route} className={item.route?scss.clickable:''} onClick={()=>handleNavigate(item.route)}>
+                                    {item.title}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
             </div>
             <div className={scss.footer_body2}>
                 <div className={scss.box2}>
