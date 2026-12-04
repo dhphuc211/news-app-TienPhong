@@ -4,7 +4,7 @@ import style from './CategoryPage.module.scss'
 import { useNews } from '../../hooks/useNews'
 import { FEEDS, RSS_BASE } from '../../api/feeds'
 
-const STEP = 5
+const STEP = 18
 
 const relateSites = [
     { title: 'Tiền Phong Nhật báo', to: '' },
@@ -36,29 +36,7 @@ const CategoryPage = ({ slug }: { slug: string }) =>
 
     return (
         <section className={style.category_page}>
-            <div className={style.site_header}>
-                <div className={style.top_wrapper}>
-                    <div className={style.container}>
-                        <span>{today}</span>
-                        <div className={style.relate_website}>
-                            <a href="tel:0865015015" className={style.hotline}>Hotline: 0865.015.015</a>
-                            {relateSites.map((site) => (
-                                <Link key={site.title} to={site.to} target="_blank" rel="noreferrer">
-                                    {site.title}
-                                </Link>
-                            ))}
-                        </div>
-                        <div className={style.lang_social}>
-                            <Link to="" target="_blank" rel="noreferrer" title="Facebook">
-                                <i className="fa-brands fa-facebook-f"></i>
-                            </Link>
-                            <Link to="" target="_blank" rel="noreferrer" title="YouTube">
-                                <i className="fa-brands fa-youtube"></i>
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            </div>
+
 
             <div className={style.site_body}>
                 <div className={style.page_head}>

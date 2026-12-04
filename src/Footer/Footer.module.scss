@@ -9,6 +9,7 @@
     
     .footer_header
     {
+        cursor: pointer;
         display: flex;
         gap: 12px;
         border: 1px solid var.$c12;
@@ -140,6 +141,15 @@
                 flex-direction: row;
                 justify-content: space-around;
                 margin-top: 8px;
+                li{
+                    cursor: pointer;
+                    a{
+                        display: flex;
+                        align-items: center;
+                        text-decoration: none;
+
+                    }
+                }
                 
                 i 
                 {
@@ -193,6 +203,11 @@
                         border-radius: 8px;
                         cursor: pointer;
                         margin-top: 16px;
+
+                        &:hover{
+                            background-color: white;
+                            color: var.$c14;
+                        }
                     }
 
                 }
@@ -210,5 +225,12 @@
             }
         }
 
+    }
+}
+.clickable{
+    cursor: pointer;
+    &:hover{
+        background-color: white;
+        color: var.$c14;
     }
 }
