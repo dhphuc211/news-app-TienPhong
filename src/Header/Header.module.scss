@@ -1,5 +1,15 @@
 @use '../styles/abstracts/variables' as var;
 
+
+.overlay
+{
+  inset: 0;
+  position: fixed;
+  background-color: rgba(77, 77, 77, 0.39);
+  z-index: 9998;
+}
+
+
 header{
   position: relative;
   z-index: 1000;
@@ -93,6 +103,7 @@ header{
             list-style: none;
             display: flex;
             gap: 12px;
+            position: relative;
 
 
             li
@@ -106,7 +117,41 @@ header{
                 {
                     color: var.$c2;
                 }
+
+                .user_dropdown
+                {
+                  position: absolute;
+                  top: 100%;
+                  right: 0;
+                  width: 160px;
+                  border: 1px solid var.$c12;
+                  background-color: var.$c5;
+                  z-index: 9999;
+                  display: flex;
+                  gap: 0;
+                  flex-direction: column;
+
+
+                  li
+                  {
+                    width: 100%;
+                    font-size: 14px;
+                    padding: 8px 12px;
+                    &:hover
+                    {
+                      color: var.$c5;
+                      background-color: var.$c1;
+                    }
+
+                  }
+
+                }
+
+
             }
+
+
+
         }
     }
 

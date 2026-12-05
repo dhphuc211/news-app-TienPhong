@@ -1,0 +1,64 @@
+
+@use '../../styles/abstracts/variables' as var;
+
+.login_container
+{
+    position: absolute;
+    width: 450px;
+    height: fit-content;
+    padding: 16px;
+    border: 1px solid var.$c12;
+    background-color: var.$c5;
+    z-index: 9999;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    h1
+    {
+        text-align: center;
+        color: var.$c1;
+    }
+
+    label
+    {
+        font-size: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        input
+        {
+            padding: 8px 12px;
+            border-radius: 8px;
+            outline: none;
+            border: 1px solid var.$c12;
+            background-color: var.$c4;
+        }
+    }
+
+    button
+    {
+        padding: 8px 12px;
+        border-radius: 8px;
+        outline: none;
+        border: 1px solid var.$c12;
+        background-color: var.$c7;
+        transition: .1s ease;
+        cursor: pointer;
+
+        &:hover
+        {
+            background-color: var.$c1;
+            color: var.$c5;
+        }
+    }
+
+}
+
+
+

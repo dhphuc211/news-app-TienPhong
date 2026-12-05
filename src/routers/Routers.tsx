@@ -5,6 +5,7 @@ import Error from "../Error/Error";
 import { tabs } from "../Header/HeaderData";
 import SearchResult from "../pages/SearchResult/SearchResult";
 import CategoryPage from "../components/CategoryPage/CategoryPage";
+import SavedNews from "../pages/SavedNews/SavedNews";
 
 const Category = ()=>{
     const {route=''} = useParams();
@@ -35,9 +36,14 @@ export const router = createBrowserRouter([
             {
                 path: '/search-news/:keyword',
                 element: <SearchResult/>
-            },{
+            },
+            {
                 path:':route',
                 element:<Category/>
+            },
+            {
+                path: '/saved-news',
+                element: <SavedNews/>
             }
 
         ]
