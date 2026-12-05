@@ -8,7 +8,6 @@ import Login from '../components/LoginComponent/Login.tsx';
 
 
 
-
 const Header = ()=>
 {
 
@@ -104,7 +103,10 @@ const Header = ()=>
                                             isUserHover &&
                                             (
                                                 <ul className={scss.user_dropdown}>
-                                                    <li>Xem bài viết đã lưu</li>
+                                                    <li onClick={()=>
+                                                    {
+                                                        navigate('/saved-news')
+                                                    }}>Xem bài viết đã lưu</li>
                                                     <li onClick={()=>
                                                         {
                                                             localStorage.setItem("isLogin", "false")

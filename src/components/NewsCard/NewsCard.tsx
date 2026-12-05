@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import scss from './NewsCard.module.scss'
 
-type NewsCardType = {
+export type NewsCardType = {
     link: string,
     thumbnail: string,
     title: string,
@@ -51,6 +51,7 @@ const NewsCard = (props: NewsCardType)=>
         }
 
         localStorage.setItem("saved_newss", JSON.stringify(update_list))
+        window.dispatchEvent(new Event("news-changed"))
     }
 
 
