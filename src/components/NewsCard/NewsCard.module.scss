@@ -9,7 +9,7 @@
     overflow: hidden;
 }
 
-.card 
+.card
 {
     width: 100%;
     max-height: 400px;
@@ -23,7 +23,7 @@
     // box-shadow: var.$bx1;
     border: 1px solid var.$c12;
 
-    &:hover 
+    &:hover
     {
         transform: scale(1.03);
     }
@@ -35,7 +35,7 @@
         border-radius: 10px;
         overflow: hidden;
 
-        img 
+        img
         {
             width: 100%;
             height: 100%;
@@ -43,34 +43,57 @@
         }
     }
 
-    .sub_title 
+    .sub_title
     {
         width: 100%;
         display: flex;
         align-items: center;
-        justify-content: end;
+        justify-content: space-between;
         padding: 12px 0;
 
-        p 
+        button
+        {
+            font-size: 13px;
+            background-color: transparent;
+            border: none;
+            outline: none;
+
+            i
+            {
+                color: #949494;
+            }
+
+            &:hover
+            {
+                i
+                {
+                    color: var.$c15;
+                }
+            }
+
+
+        }
+
+        p
         {
             font-size: 12px;
             color: var.$c11;
         }
     }
 
-    .content 
+    .content
     {
         display: flex;
         flex-direction: column;
         gap: 4px;
         width: 100%;
-        h3 
+        h3
         {
             font-size: 13px;
             text-align: left;
-            a 
-            {   
-        
+            a
+            {
+
                 width: 100%;
                 text-decoration: none;
                 color: var.$c8;
@@ -78,16 +101,16 @@
                 @include ellipsis(2);
             }
         }
-        p 
+        p
         {
             font-size: 12px;
             line-height: 1.5;
             color: var.$c10;
             text-align: left;
-            
+
             @include ellipsis(3);
             margin-bottom: 32px;
-            
+
         }
     }
 

@@ -2,8 +2,9 @@ import scss from './Header.module.scss'
 
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import ThemeToggle from '../components/ThemeToggle/ThemeToggle'
-import {useEffect, useState} from 'react'
+import { useState} from 'react'
 import {Categories, Mega_Categories} from "./HeaderData.ts";
+import Login from '../components/LoginComponent/Login.tsx';
 
 
 
@@ -14,11 +15,13 @@ const Header = ()=>
     const navigate = useNavigate()
     const location = useLocation ()
     const [searchValue, setSearchValue] = useState<string>("")
-    const [isMegaOpen, setIsMegaOpen] = useState<boolean>(false);
-    useEffect(() => {
-       setIsMegaOpen(false)
-    },[location.pathname]);
-                        
+    const [isMegaOpen, setIsMegaOpen] = useState<boolean>(false)
+    const [isLoginOpen, setIsLoginOpen] = useState<boolean>(false)
+    const [isLogin, ] = useState<boolean>(localStorage.getItem("isLogin") === "true")
+    const [isUserHover, setIsUserHover] = useState<boolean>(false)
+
+
+
     const today = new Date();
     const formattedDate = today.toLocaleDateString('vi-VN',
     {
@@ -41,6 +44,17 @@ const Header = ()=>
 
 
     return(
+    <>
+
+        {
+            isLoginOpen &&
+            <>
+                <Login/>
+                <div className={scss.overlay} onClick={()=>setIsLoginOpen(false)}></div>
+            </>
+        }
+
+
         <header>
             <div className={scss.header}>
                 <div className={scss.logo}>
@@ -70,11 +84,46 @@ const Header = ()=>
                 <nav className={scss.actions}>
                     <ul>
                         <li onClick={()=>{searchNews()}}><i className="fa-solid fa-magnifying-glass"></i></li>
-                        <li><i className="fa-regular fa-circle-user"></i></li>
+                        {
+                            isLogin ?
+                            (
+                                <>
+                                    <li
+                                        onMouseEnter={()=>
+                                        {
+                                            setIsUserHover(true)
+                                        }}
+                                        onMouseLeave={()=>
+                                        {
+                                            setIsUserHover(false)
+                                        }}
+                                    >
+                                        <i className="fa-regular fa-circle-user"></i>
+
+                                        {
+                                            isUserHover &&
+                                            (
+                                                <ul className={scss.user_dropdown}>
+                                                    <li>Xem bài viết đã lưu</li>
+                                                    <li onClick={()=>
+                                                        {
+                                                            localStorage.setItem("isLogin", "false")
+                                                            window.location.reload()
+                                                        }}>Đăng xuất</li>
+                                                </ul>
+                                            )
+                                        }
+                                    </li>
+
+
+                                </>
+                            ) :
+                            <li title='Đăng nhập' onClick={()=>setIsLoginOpen(true)}><i className="fa-solid fa-right-to-bracket"></i></li>
+                        }
                         <li><ThemeToggle /></li>
                     </ul>
                 </nav>
-                
+
             </div>
             <div className={scss.site_header}>
                     <div className={scss.top_wrapper}>
@@ -172,6 +221,7 @@ const Header = ()=>
                     </div>
                 </div>
         </header>
+    </>
     )
 }
 
