@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import scss from './NewsCard.module.scss'
+import { addViewed } from '../../utils/history'
 
 export type NewsCardType = {
     link: string,
@@ -24,6 +25,14 @@ const getSavedNewss = (): NewsCardType[]=>
 
 const NewsCard = (props: NewsCardType)=>
 {
+    const getData = (): NewsCardType => ({
+        link: props.link,
+        thumbnail: props.thumbnail,
+        title: props.title,
+        published: props.published,
+        description: props.description
+    })
+
 
 
     const [isSaved, setIsSaved] = useState<boolean>(()=>
@@ -46,7 +55,7 @@ const NewsCard = (props: NewsCardType)=>
             setIsSaved(false)
         }else
         {
-            update_list = [props, ...news_list]
+            update_list = [getData(), ...news_list]
             setIsSaved(true)
         }
 
@@ -58,6 +67,7 @@ const NewsCard = (props: NewsCardType)=>
     return (
         <article className={scss.card} onClick={()=>
         {
+            addViewed(getData())
             window.location.href = props.link
         }}>
 
