@@ -5,6 +5,8 @@ import ThemeToggle from '../components/ThemeToggle/ThemeToggle'
 import { useState} from 'react'
 import {Categories, Mega_Categories} from "./HeaderData.ts";
 import Login from '../components/LoginComponent/Login.tsx';
+import { addSearchHistory, clearSearchHistory, getSearchHistory, removeSearchHistory } from '../utils/history.ts';
+import { normalizeText } from '../utils/text.ts';
 
 
 
@@ -18,6 +20,8 @@ const Header = ()=>
     const [isLoginOpen, setIsLoginOpen] = useState<boolean>(false)
     const [isLogin, ] = useState<boolean>(localStorage.getItem("isLogin") === "true")
     const [isUserHover, setIsUserHover] = useState<boolean>(false)
+    const [isHistoryOpen, setIsHistoryOpen] = useState<boolean>(false)
+    const [history, setHistory] = useState<string[]>([])
 
 
 
@@ -28,14 +32,20 @@ const Header = ()=>
     });
 
 
-    const searchNews = ()=>
+    const searchNews = (text: string = searchValue)=>
     {
-        if(!searchValue.trim()){
+        const keyword = text.trim()
+        if(!keyword){
             return;
         }
-        navigate(`/search-news/${searchValue.toLowerCase().trim()}`)
+        addSearchHistory(keyword)
+        navigate(`/search-news/${encodeURIComponent(keyword.toLowerCase())}`)
         setSearchValue('')
+        setIsHistoryOpen(false)
     }
+
+    // gợi ý theo chữ đang gõ (không phân biệt dấu)
+    const suggestions = history.filter((item)=> normalizeText(item).includes(normalizeText(searchValue.trim())))
     const allCategories = [
         ...Categories.filter((cate)=>cate.route!=='/moi-nhat'),
         ...Mega_Categories
@@ -76,13 +86,46 @@ const Header = ()=>
                         <input type="text" placeholder='Tìm kiếm bài báo...' onChange={(e)=>
                         {
                             setSearchValue(e.target.value)
-                        }} value={searchValue}/>
+                        }} value={searchValue}
+                        onFocus={()=>
+                        {
+                            setHistory(getSearchHistory())
+                            setIsHistoryOpen(true)
+                        }}
+                        onBlur={()=>setIsHistoryOpen(false)}/>
                     </form>
+                    {
+                        isHistoryOpen && suggestions.length > 0 &&
+                        <ul className={scss.history_dropdown} onMouseDown={(e)=>e.preventDefault()}>
+                            <li className={scss.history_head}>
+                                <span>Tìm kiếm gần đây</span>
+                                <button type="button" onClick={()=>
+                                {
+                                    clearSearchHistory()
+                                    setHistory([])
+                                }}>Xóa tất cả</button>
+                            </li>
+                            {
+                                suggestions.map((item)=>(
+                                    <li key={item} onClick={()=>searchNews(item)}>
+                                        <i className="fa-solid fa-clock-rotate-left"></i>
+                                        <span>{item}</span>
+                                        <button type="button" title="Xóa" onClick={(e)=>
+                                        {
+                                            e.stopPropagation()
+                                            setHistory(removeSearchHistory(item))
+                                        }}>×</button>
+                                    </li>
+                                ))
+                            }
+                        </ul>
+                    }
                 </div>
 
                 <nav className={scss.actions}>
                     <ul>
                         <li onClick={()=>{searchNews()}}><i className="fa-solid fa-magnifying-glass"></i></li>
+                        <li title='Bài đã xem' onClick={()=>navigate('/viewed-news')}><i className="fa-solid fa-clock-rotate-left"></i></li>
                         {
                             isLogin ?
                             (
