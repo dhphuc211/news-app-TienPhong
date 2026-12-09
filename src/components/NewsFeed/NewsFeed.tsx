@@ -12,7 +12,7 @@ interface NewsFeedProps
 
 const maxElementPerPage = 12
 
-const NewsFeed = ({rssUrl, categoryName }: NewsFeedProps) =>
+export default function NewsFeed  ({rssUrl, categoryName }: NewsFeedProps)
 {
     // gọi hook để lấy dữ liệu, đợi dữ liệu load lên, hiển thị lỗi nếu có
     const {news, loading, error} = useNews(rssUrl);
@@ -76,4 +76,4 @@ const NewsFeed = ({rssUrl, categoryName }: NewsFeedProps) =>
 
 */
 
-export default NewsFeed;
+

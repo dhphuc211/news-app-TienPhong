@@ -3,7 +3,7 @@ import Header from '../Header/Header'
 import Footer from '../Footer/Footer'
 import BackToTop from '../components/BackToTop/BackToTop'
 
-const MainContent = ()=>
+export default function MainContent  ()
 {
     return (
         <>
@@ -15,4 +15,4 @@ const MainContent = ()=>
     )
 }
 
-export default MainContent
+

@@ -14,7 +14,7 @@ const relateSites = [
     { title: 'Quảng cáo', to: '' },
 ]
 
-const CategoryPage = ({ slug }: { slug: string }) =>
+export default function CategoryPage  ({ slug }: { slug: string })
 {
     const feed = FEEDS[slug]
     const rssUrl = feed ? RSS_BASE + feed.file : ''
@@ -78,4 +78,3 @@ const CategoryPage = ({ slug }: { slug: string }) =>
             ,[slug]})
 }
 
-export default CategoryPage

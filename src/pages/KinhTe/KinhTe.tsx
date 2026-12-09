@@ -1,8 +1,8 @@
 import CategoryPage from '../../components/CategoryPage/CategoryPage'
 
-const KinhTe = ()=>
+export default function KinhTe  ()
 {
     return <CategoryPage slug="kinh-te"/>
 }
 
-export default KinhTe
+

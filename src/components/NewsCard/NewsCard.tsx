@@ -22,7 +22,7 @@ const getSavedNewss = (): NewsCardType[]=>
 }
 
 
-const NewsCard = (props: NewsCardType)=>
+export default function NewsCard  (props: NewsCardType)
 {
 
 
@@ -94,4 +94,4 @@ const NewsCard = (props: NewsCardType)=>
     )
 }
 
-export default NewsCard
+
