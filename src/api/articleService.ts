@@ -21,7 +21,13 @@ export interface ArticleDetailData {
     related:RelatedArticle[];
 }
 export const toInterRoute = (originalUrl:string):string=>{
-    const slug = originalUrl.replace(/^https?:\/\/(www\.)?tienphong\.vn\//, '')
+    if(!originalUrl){
+        return '/';
+    }
+    if(originalUrl.startsWith('/bai-viet/')){
+        return originalUrl;
+    }
+    const slug = originalUrl.replace(/^https?:\/\/([a-z0-9-]+\.)?tienphong\.vn\//, '')
         .replace(/^\/+/, ''); // chuyển link của tienphong thành route có thể sử dụng
     return `/bai-viet/${slug}`;
 }

@@ -72,9 +72,9 @@ export default function ArticleDetail () {
                     if(block.type === 'list'){
                         return (
                             <ul key={index}>
-                                {block.items.map((item,i)=>{
+                                {block.items.map((item,i)=>(
                                     <li key={i}>{item}</li>
-                                })}
+                                ))}
                             </ul>
                         )
                     }

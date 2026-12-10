@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import scss from './NewsCard.module.scss'
 import { addViewed } from '../../utils/history'
+import {Link,useNavigate} from 'react-router-dom';
+import {toInterRoute} from "../../api/articleService";
 
 export type NewsCardType = {
     link: string,
@@ -22,36 +24,35 @@ const getSavedNewss = (): NewsCardType[]=>
     }
 }
 
-
 export default function NewsCard  (props: NewsCardType)
 {
+    const navigate = useNavigate();//hook điều hướng sang /bai-viet/...
+    const targetRoute =toInterRoute(props.link);
     const getData = (): NewsCardType => ({
-        link: props.link,
+        link: targetRoute,
         thumbnail: props.thumbnail,
         title: props.title,
         published: props.published,
         description: props.description
     })
 
-
-
     const [isSaved, setIsSaved] = useState<boolean>(()=>
     {
         const current_list = getSavedNewss()
-        return current_list.some((item)=> item.link === props.link) && (localStorage.getItem("isLogin") === "true")
+        return current_list.some((item)=> toInterRoute(item.link) === targetRoute) && (localStorage.getItem("isLogin") === "true")
     })
 
     const toggleSavedNews = ()=>
     {
         const news_list = getSavedNewss()
 
-        const exist = news_list.some((item)=> item.link === props.link)
+        const exist = news_list.some((item)=> toInterRoute(item.link) === targetRoute)
 
         let update_list: NewsCardType[];
 
         if(exist)
         {
-            update_list = news_list.filter((item)=> item.link !== props.link)
+            update_list = news_list.filter((item)=> toInterRoute(item.link) !== targetRoute)
             setIsSaved(false)
         }else
         {
@@ -63,12 +64,14 @@ export default function NewsCard  (props: NewsCardType)
         window.dispatchEvent(new Event("news-changed"))
     }
 
-
     return (
-        <article className={scss.card} onClick={()=>
+        <article className={scss.card} onClick={(e)=>
         {
             addViewed(getData())
-            window.location.href = props.link
+            if(!(e.target as HTMLInputElement).closest('a')){ //tránh việc gọi link 2 lần
+                navigate(targetRoute);
+            }
+
         }}>
 
             <div className={scss.img_container}>
@@ -95,11 +98,11 @@ export default function NewsCard  (props: NewsCardType)
 
             <div className={scss.content}>
                 <h3>
-                    <a href={props.link}>{props.title}</a>
+                    <Link to={targetRoute}>{props.title}</Link>
                 </h3>
                 <p>{props.description}</p>
             </div>
-            <a className={scss.read_more} href={props.link}>Đọc thêm</a>
+            <Link className={scss.read_more} to={targetRoute}>Đọc thêm</Link>
         </article>
     )
 }

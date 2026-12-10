@@ -4,17 +4,12 @@ import style from './CategoryPage.module.scss'
 import { useNews } from '../../hooks/useNews'
 import { FEEDS, RSS_BASE } from '../../api/feeds'
 import { addViewed } from '../../utils/history'
+import {toInterRoute} from "../../api/articleService";
 
 const STEP = 18
 
-const CategoryPage = ({ slug }: { slug: string }) =>
-const relateSites = [
-    { title: 'Tiền Phong Nhật báo', to: '' },
-    { title: 'Sinh viên Việt Nam', to: '' },
-    { title: 'Hoa Học trò', to: '' },
-    { title: 'Tòa soạn', to: '' },
-    { title: 'Quảng cáo', to: '' },
-]
+
+
 
 export default function CategoryPage  ({ slug }: { slug: string })
 {
@@ -46,19 +41,20 @@ export default function CategoryPage  ({ slug }: { slug: string })
                 <ul className={style.list}>
                     {shown.map((item) =>
                     {
-                        const time = item.pubDate ? new Date(item.pubDate).toLocaleString('vi-VN') : ''
+                        const time = item.pubDate ? new Date(item.pubDate).toLocaleString('vi-VN') : '';
+                        const targetRoute = toInterRoute(item.link); //chuyển sang /bai-viet/...
 
                         return (
-                            <li key={item.link} className={style.item}>
-                                <a href={item.link} target="_blank" rel="noopener noreferrer" className={style.thumb} onClick={() => addViewed({ link: item.link, thumbnail: item.thumbnail, title: item.title, published: item.pubDate, description: item.description })}>
+                            <li key={targetRoute} className={style.item}>
+                                <Link to={targetRoute}  className={style.thumb} onClick={() => addViewed({ link: targetRoute, thumbnail: item.thumbnail, title: item.title, published: item.pubDate, description: item.description })}>
                                     {item.thumbnail && <img src={item.thumbnail} alt={item.title} loading="lazy" />}
-                                </a>
+                                </Link>
                                 <div className={style.info}>
                                     {time && <span className={style.time}>{time}</span>}
                                     <h2>
-                                        <a href={item.link} target="_blank" rel="noopener noreferrer" onClick={() => addViewed({ link: item.link, thumbnail: item.thumbnail, title: item.title, published: item.pubDate, description: item.description })}>
+                                        <Link to={targetRoute}  onClick={() => addViewed({ link: targetRoute, thumbnail: item.thumbnail, title: item.title, published: item.pubDate, description: item.description })}>
                                             {item.title}
-                                        </a>
+                                        </Link>
                                     </h2>
                                     <p>{item.description}</p>
                                 </div>
@@ -77,4 +73,4 @@ export default function CategoryPage  ({ slug }: { slug: string })
     )
 }
 
-export default CategoryPage
+
