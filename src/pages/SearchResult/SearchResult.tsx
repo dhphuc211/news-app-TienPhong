@@ -8,7 +8,7 @@ import { useMemo, useState } from 'react'
 
 const maxElementPerPage = 12
 
-const SearchResult = ()=>
+export default function SearchResult  ()
 {
     const news: NewsItem[] = useSelector(state => state.news.news)
     const isLoading: boolean = useSelector(state => state.news.isLoading)
@@ -68,4 +68,4 @@ const SearchResult = ()=>
     )
 }
 
-export default SearchResult
+

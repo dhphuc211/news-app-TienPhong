@@ -8,7 +8,7 @@ import Login from '../components/LoginComponent/Login.tsx';
 
 
 
-const Header = ()=>
+export default function Header  ()
 {
 
     const navigate = useNavigate()
@@ -227,4 +227,4 @@ const Header = ()=>
     )
 }
 
-export default Header
+

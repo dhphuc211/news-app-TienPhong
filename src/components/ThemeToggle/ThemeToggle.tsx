@@ -1,7 +1,7 @@
 import { useTheme } from '../../hooks/useTheme'
 import style from './ThemeToggle.module.scss'
 
-const ThemeToggle = () =>
+export default function ThemeToggle  ()
 {
     const { theme, toggleTheme } = useTheme()
     const isDark = theme === 'dark'
@@ -18,4 +18,4 @@ const ThemeToggle = () =>
     )
 }
 
-export default ThemeToggle
+

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import NewsCard, { type NewsCardType } from '../../components/NewsCard/NewsCard'
 import scss from './SavedNews.module.scss'
 
-const SavedNews = ()=>
+export default function SavedNews  ()
 {
 
 
@@ -55,4 +55,4 @@ const SavedNews = ()=>
     )
 }
 
-export default SavedNews
+
