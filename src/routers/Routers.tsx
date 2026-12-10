@@ -6,6 +6,7 @@ import { tabs } from "../Header/HeaderData";
 import SearchResult from "../pages/SearchResult/SearchResult";
 import CategoryPage from "../components/CategoryPage/CategoryPage";
 import SavedNews from "../pages/SavedNews/SavedNews";
+import ViewedNews from "../pages/ViewedNews/ViewedNews";
 
 const Category = ()=>{
     const {route=''} = useParams();
@@ -44,6 +45,10 @@ export const router = createBrowserRouter([
             {
                 path: '/saved-news',
                 element: <SavedNews/>
+            },
+            {
+                path: '/viewed-news',
+                element: <ViewedNews/>
             }
 
         ]

@@ -1,11 +1,13 @@
-import { useState,useEffect } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import style from './CategoryPage.module.scss'
 import { useNews } from '../../hooks/useNews'
 import { FEEDS, RSS_BASE } from '../../api/feeds'
+import { addViewed } from '../../utils/history'
 
 const STEP = 18
 
+const CategoryPage = ({ slug }: { slug: string }) =>
 const relateSites = [
     { title: 'Tiền Phong Nhật báo', to: '' },
     { title: 'Sinh viên Việt Nam', to: '' },
@@ -27,17 +29,11 @@ export default function CategoryPage  ({ slug }: { slug: string })
         return <p>Không tìm thấy chuyên mục này.</p>
     }
 
-    const today = new Date().toLocaleDateString('vi-VN', {
-        weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
-    })
-
     const shown = news.slice(0, visibleCount)
     const hasMore = visibleCount < news.length
 
     return (
         <section className={style.category_page}>
-
-
             <div className={style.site_body}>
                 <div className={style.page_head}>
                     <h1>{feed.title}</h1>
@@ -48,21 +44,27 @@ export default function CategoryPage  ({ slug }: { slug: string })
                 {error && <p className={style.status}>{error}</p>}
 
                 <ul className={style.list}>
-                    {shown.map((item) => (
-                        <li key={item.link} className={style.item}>
-                            <a href={item.link} target="_blank" rel="noopener noreferrer" className={style.thumb}>
-                                {item.thumbnail && <img src={item.thumbnail} alt={item.title} loading="lazy" />}
-                            </a>
-                            <div className={style.info}>
-                                <h2>
-                                    <a href={item.link} target="_blank" rel="noopener noreferrer">
-                                        {item.title}
-                                    </a>
-                                </h2>
-                                <p>{item.description}</p>
-                            </div>
-                        </li>
-                    ))}
+                    {shown.map((item) =>
+                    {
+                        const time = item.pubDate ? new Date(item.pubDate).toLocaleString('vi-VN') : ''
+
+                        return (
+                            <li key={item.link} className={style.item}>
+                                <a href={item.link} target="_blank" rel="noopener noreferrer" className={style.thumb} onClick={() => addViewed({ link: item.link, thumbnail: item.thumbnail, title: item.title, published: item.pubDate, description: item.description })}>
+                                    {item.thumbnail && <img src={item.thumbnail} alt={item.title} loading="lazy" />}
+                                </a>
+                                <div className={style.info}>
+                                    {time && <span className={style.time}>{time}</span>}
+                                    <h2>
+                                        <a href={item.link} target="_blank" rel="noopener noreferrer" onClick={() => addViewed({ link: item.link, thumbnail: item.thumbnail, title: item.title, published: item.pubDate, description: item.description })}>
+                                            {item.title}
+                                        </a>
+                                    </h2>
+                                    <p>{item.description}</p>
+                                </div>
+                            </li>
+                        )
+                    })}
                 </ul>
 
                 {hasMore && (
@@ -73,8 +75,6 @@ export default function CategoryPage  ({ slug }: { slug: string })
             </div>
         </section>
     )
-    useEffect(()=>{
-        setVisibleCount(STEP)
-            ,[slug]})
 }
 
+export default CategoryPage

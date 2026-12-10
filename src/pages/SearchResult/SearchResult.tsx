@@ -5,6 +5,7 @@ import scss from './SearchResult.module.scss'
 import NewsCard from '../../components/NewsCard/NewsCard'
 import { useParams } from 'react-router-dom'
 import { useMemo, useState } from 'react'
+import { normalizeText } from '../../utils/text'
 
 const maxElementPerPage = 12
 
@@ -17,17 +18,26 @@ export default function SearchResult  ()
 
     const filter_news = useMemo(()=>
     {
+        const key = normalizeText(keyword.trim())
         return news.filter((item: NewsItem)=>
         {
-            return item.title.toLowerCase().trim().includes(keyword) || item.description.toLowerCase().trim().includes(keyword)
+            return normalizeText(item.title).includes(key) || normalizeText(item.description).includes(key)
         })
     }, [news, keyword])
+
+    const [sortType, setSortType] = useState<string>('default')
+    const sorted_news = useMemo(()=>
+    {
+        if(sortType === 'default') return filter_news
+        const time = (item: NewsItem)=> new Date(item.pubDate).getTime() || 0
+        return [...filter_news].sort((a, b)=> sortType === 'newest' ? time(b) - time(a) : time(a) - time(b))
+    }, [filter_news, sortType])
 
     const [currentPage, setCurrentPage] = useState<number>(1)
     const renderNews = useMemo(()=>
     {
-        return filter_news.slice(0, maxElementPerPage * currentPage)
-    }, [filter_news, currentPage])
+        return sorted_news.slice(0, maxElementPerPage * currentPage)
+    }, [sorted_news, currentPage])
 
     const loadMore = ()=>
     {
@@ -44,6 +54,11 @@ export default function SearchResult  ()
                     <main className={scss.site_body}>
                         <header>
                             <h2>Các bài viết liên quan đến: <span>"{keyword}"</span></h2>
+                            <select value={sortType} onChange={(e)=>setSortType(e.target.value)} style={{marginLeft: 'auto', padding: '4px 8px'}}>
+                                <option value="default">Sắp xếp: Mặc định</option>
+                                <option value="newest">Mới nhất</option>
+                                <option value="oldest">Cũ nhất</option>
+                            </select>
                         </header>
                         {
                             renderNews.length > 0 ?

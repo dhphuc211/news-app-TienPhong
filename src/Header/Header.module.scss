@@ -79,6 +79,7 @@ header{
       height: 40px;
       margin: auto;
       padding: 0 12px;
+      position: relative;
       form
       {
         width: 100%;
@@ -89,6 +90,42 @@ header{
           border-radius: 999px;
           border: 1px solid var.$c12;
           padding: 8px 12px;
+        }
+      }
+
+      .history_dropdown
+      {
+        position: absolute;
+        top: 100%;
+        left: 12px;
+        right: 12px;
+        margin-top: 4px;
+        border: 1px solid var.$c12;
+        border-radius: 8px;
+        background-color: var.$c5;
+        box-shadow: var.$bx4;
+        z-index: 9999;
+        overflow: hidden;
+
+        li
+        {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 12px;
+          font-size: 14px;
+          cursor: pointer;
+          span { flex: 1; }
+          button { cursor: pointer; background: none; border: none; color: inherit; }
+          &:hover { background-color: var.$c6; }
+        }
+
+        .history_head
+        {
+          font-weight: 600;
+          cursor: default;
+          border-bottom: 1px solid var.$c7;
+          button { font-size: 13px; color: var.$c1; }
         }
       }
     }
