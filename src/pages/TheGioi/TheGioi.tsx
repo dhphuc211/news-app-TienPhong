@@ -1,8 +1,8 @@
 import CategoryPage from '../../components/CategoryPage/CategoryPage'
 
-const TheGioi = ()=>
+export default function TheGioi  ()
 {
     return <CategoryPage slug="the-gioi"/>
 }
 
-export default TheGioi
+

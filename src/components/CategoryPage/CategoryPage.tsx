@@ -8,6 +8,15 @@ import { addViewed } from '../../utils/history'
 const STEP = 18
 
 const CategoryPage = ({ slug }: { slug: string }) =>
+const relateSites = [
+    { title: 'Tiền Phong Nhật báo', to: '' },
+    { title: 'Sinh viên Việt Nam', to: '' },
+    { title: 'Hoa Học trò', to: '' },
+    { title: 'Tòa soạn', to: '' },
+    { title: 'Quảng cáo', to: '' },
+]
+
+export default function CategoryPage  ({ slug }: { slug: string })
 {
     const feed = FEEDS[slug]
     const rssUrl = feed ? RSS_BASE + feed.file : ''

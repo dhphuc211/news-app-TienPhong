@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 const SHOW_AFTER = 350
 
-const BackToTop = () =>
+export default function BackToTop  ()
 {
     const [isVisible, setIsVisible] = useState<boolean>(false)
 
@@ -55,4 +55,4 @@ const BackToTop = () =>
     )
 }
 
-export default BackToTop
+

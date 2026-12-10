@@ -3,7 +3,7 @@ import NewsFeed from "../../components/NewsFeed/NewsFeed.tsx";
 import style from "./TrangChu.module.scss";
 
 
-const TrangChu = ()=>
+export default function TrangChu  ()
 {
 
     return(
@@ -21,4 +21,3 @@ const TrangChu = ()=>
     )
 }
 
-export default TrangChu;

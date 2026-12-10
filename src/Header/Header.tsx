@@ -10,7 +10,7 @@ import { normalizeText } from '../utils/text.ts';
 
 
 
-const Header = ()=>
+export default function Header  ()
 {
 
     const navigate = useNavigate()
@@ -270,4 +270,4 @@ const Header = ()=>
     )
 }
 
-export default Header
+

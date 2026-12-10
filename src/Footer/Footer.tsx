@@ -3,7 +3,7 @@ import {useNavigate} from "react-router-dom";
 import {FOOTER_COLUMNS,FOOTER_SOCIAL} from "./FooterData.ts";
 
 
-const Footer = ()=>
+export default function Footer  ()
 {
     const navigate = useNavigate();
     const handleNavigate = (route?:string) => {
@@ -100,4 +100,3 @@ const Footer = ()=>
     )
 }
 
-export default Footer

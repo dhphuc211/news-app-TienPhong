@@ -3,7 +3,7 @@ import { useState } from 'react'
 import scss from './Login.module.scss'
 import { account_data } from '../../accounts/accounts.ts'
 
-const Login = ()=>
+export default function Login  ()
 {
 
     const [account, setAccount] = useState<{email: string, password: string}>({
@@ -56,4 +56,4 @@ const Login = ()=>
     )
 }
 
-export default Login
+

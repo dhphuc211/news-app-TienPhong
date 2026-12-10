@@ -8,7 +8,7 @@ import { loadData } from "./reducers/NewsSlice"
 
 
 
-const App = ()=>
+export default function App  ()
 {
 
 
@@ -34,7 +34,7 @@ const App = ()=>
     )
 }
 
-export default App
+
 
 
 
