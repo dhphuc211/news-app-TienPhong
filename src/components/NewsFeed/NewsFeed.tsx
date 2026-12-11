@@ -68,11 +68,3 @@ export default function NewsFeed  ({rssUrl, categoryName }: NewsFeedProps)
     )
 
 }
-
-/*
-
-
-
-*/
-
-
