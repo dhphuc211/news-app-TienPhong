@@ -93,7 +93,7 @@ export default function NewsCard  (props: NewsCardType)
                     }}>
                     <i className="fa-solid fa-bookmark" style={{color: isSaved ? "#F59E0B" : "#949494"}}></i>
                 </button>
-                <p>{(new Date(props.published).toLocaleDateString("vi-VN"))}</p>
+                <p>{new Date(props.published).toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'}) + " • "+ new Date(props.published).toLocaleDateString('vi-VN')}</p>
             </div>
 
             <div className={scss.content}>

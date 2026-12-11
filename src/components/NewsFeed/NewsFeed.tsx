@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useNews } from '../../hooks/useNews';
 import NewsCard from '../NewsCard/NewsCard';
 import style from './NewsFeed.module.scss';
-import type { NewsItem } from '../../api/rssService';
 
 interface NewsFeedProps
 {
