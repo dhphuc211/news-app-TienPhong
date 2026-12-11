@@ -7,6 +7,7 @@ import SearchResult from "../pages/SearchResult/SearchResult";
 import CategoryPage from "../components/CategoryPage/CategoryPage";
 import SavedNews from "../pages/SavedNews/SavedNews";
 import ViewedNews from "../pages/ViewedNews/ViewedNews";
+import ArticleDetail from "../pages/ArticleDetail/ArticleDetail";
 
 const Category = ()=>{
     const {route=''} = useParams();
@@ -38,10 +39,7 @@ export const router = createBrowserRouter([
                 path: '/search-news/:keyword',
                 element: <SearchResult/>
             },
-            {
-                path:':route',
-                element:<Category/>
-            },
+
             {
                 path: '/saved-news',
                 element: <SavedNews/>
@@ -49,6 +47,13 @@ export const router = createBrowserRouter([
             {
                 path: '/viewed-news',
                 element: <ViewedNews/>
+            },
+            {
+                path:'/bai-viet/:slug',
+                element:<ArticleDetail/>
+            },{
+                path:':route', //đưa xuống cuối để fallback cho rss
+                element:<Category/>
             }
 
         ]

@@ -1,5 +1,6 @@
 
 import { FEEDS, RSS_BASE } from "./feeds";
+import {toInterRoute} from "./articleService";
 
 
 export interface NewsItem{
@@ -16,7 +17,8 @@ const convertItemToVariables = (item)=>
 {
     // lấy information cơ bản, domparser xử lí CDATA, lấy thumbnail, xử lí description, đẩy dữ liệu lên
     const title = item.querySelector('title')?.textContent?.trim() || '';
-    const link = item.querySelector('guid')?.textContent?.trim() || ''; //lấy link bài viết gốc từ guid
+    const rawLink=item.querySelector('link')?.textContent?.trim() ||item.querySelector('guid')?.textContent?.trim() || '';
+    const link = toInterRoute(rawLink); //lấy url bài viết gốc từ guid or link rồi đưa sang route để hiện chi tiết tin tức
 
     const pubDate = item.querySelector('pubDate')?.textContent?.trim() || '';
     const description = item.querySelector('description')?.textContent?.trim() || '';
