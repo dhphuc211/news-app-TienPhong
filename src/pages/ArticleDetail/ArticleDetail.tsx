@@ -1,7 +1,7 @@
 
 import {useEffect,useState} from 'react';
 import {fetchArticleDetail,toInterRoute,type ArticleDetailData} from '../../api/articleService'
-import {Link,useParams} from 'react-router-dom';
+import {Link,useNavigate,useParams} from 'react-router-dom';
 import scss from './ArticleDetail.module.scss';
 
 export default function ArticleDetail () {
@@ -9,6 +9,11 @@ export default function ArticleDetail () {
     const [article,setArticle]=useState<ArticleDetailData |null>(null);
     const [loading,setLoading]=useState<boolean>(true);
     const [error,setError]=useState<string>('');
+
+    const navigate = useNavigate()
+
+
+
 
     useEffect(()=>{
         if(!slug){
@@ -59,7 +64,7 @@ export default function ArticleDetail () {
                         if(block.type === 'paragraph')
                         {
 
-                            console.log(block)
+                            // console.log(block)
                             const parser = new DOMParser()
                             const doc = parser.parseFromString(block.html, 'text/html')
                             const tagName = doc.body.firstElementChild?.tagName.toLowerCase()
@@ -78,9 +83,20 @@ export default function ArticleDetail () {
                                 img.setAttribute('loading', 'lazy')
 
                             })
+                            const as = doc.querySelectorAll('a')
+
+                            as.forEach(a=>
+                            {
+                                const href = a?.href
+                                const targetRoute = toInterRoute(href ?? "")
+                                if(a?.href)
+                                {
+                                    a.href = targetRoute
+                                }
+                            })
+                            // console.log(href)
 
                             const html = doc.body.innerHTML;
-
 
                             return tagName === 'p' ? <p key={index} dangerouslySetInnerHTML={{ __html: block.html }}></p> : <article key={index} dangerouslySetInnerHTML={{ __html: html }}></article>
                         }
@@ -135,7 +151,7 @@ export default function ArticleDetail () {
                             <Link key={tag} to={`/search-news/${encodeURIComponent(tag)}`}>{tag}</Link>
                         ))
                     }
-                </div>
+                    </div>
             )}
             {/*tin tức liên quan*/}
             {article.related.length>0&& (

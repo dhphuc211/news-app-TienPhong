@@ -13,7 +13,16 @@ const ViewedNews = ()=>
                 <h2>Các bài viết đã xem - số lượng ({listNews.length}) </h2>
                 {
                     listNews.length > 0 &&
-                    <button type="button" style={{marginLeft: 'auto', cursor: 'pointer'}} onClick={()=>
+                    <button type="button" style={{
+                        marginLeft: 'auto',
+                        cursor: 'pointer',
+                        padding: '8px 12px',
+                        borderRadius: '8px',
+                        fontSize: '11px',
+                        outline: 'none',
+                        border: '1px solid #9CA3AF',
+
+                    }} onClick={()=>
                     {
                         clearViewed()
                         setListNews([])
