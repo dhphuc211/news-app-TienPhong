@@ -1,7 +1,7 @@
 
 import {useEffect,useState} from 'react';
 import {fetchArticleDetail,toInterRoute,type ArticleDetailData} from '../../api/articleService'
-import {Link,useParams} from 'react-router-dom';
+import {Link,useNavigate,useParams} from 'react-router-dom';
 import scss from './ArticleDetail.module.scss';
 
 export default function ArticleDetail () {
@@ -9,6 +9,11 @@ export default function ArticleDetail () {
     const [article,setArticle]=useState<ArticleDetailData |null>(null);
     const [loading,setLoading]=useState<boolean>(true);
     const [error,setError]=useState<string>('');
+
+    const navigate = useNavigate()
+
+
+
 
     useEffect(()=>{
         if(!slug){
@@ -78,6 +83,18 @@ export default function ArticleDetail () {
                                 img.setAttribute('loading', 'lazy')
 
                             })
+                            const as = doc.querySelectorAll('a')
+
+                            as.forEach(a=>
+                            {
+                                const href = a?.href
+                                const targetRoute = toInterRoute(href ?? "")
+                                if(a?.href)
+                                {
+                                    a.href = targetRoute
+                                }
+                            })
+                            // console.log(href)
 
                             const html = doc.body.innerHTML;
 
