@@ -39,8 +39,8 @@ export default function ArticleDetail () {
         * */
         <article className={scss.article_detail}>
             <div className={scss.breadcrumb}>
-                <Link to="/">Trang chủ</Link>
-                <span>/</span>
+                <Link to="/"><i className="fa-solid fa-house"></i> Trang chủ</Link>
+                <span> / </span>
                 <Link to={article.categoryRoute}>{article.category}</Link>
             </div>
 
@@ -53,49 +53,88 @@ export default function ArticleDetail () {
             {article.sapo&&<p className={scss.sapo}>{article.sapo}</p>}
             {/* Nội dung chính của tin tức chi tiết*/}
             <div className={scss.body}>
-                {article.blocks.map((block,index)=>{
-                    if(block.type === 'paragraph'){
-                        return <p key={index} dangerouslySetInnerHTML={{ __html: block.html }}></p>
-                    }
-                    if(block.type === 'heading'){
-                        return block.level=='h2'?<h2 key={index}>{block.text}</h2>:<h3 key={index}>{block.text}</h3>;
-                    }
-                    if(block.type === 'image'){
-                        return (<figure key={index}>
-                                <img src={block.src} alt={block.caption|| article.title} loading="lazy"></img>
-                                {block.caption &&<figcaption>{block.caption}</figcaption>}
-                            </figure>);
-                    }
-                    if(block.type === 'quote'){
-                        return <blockquote key={index}>{block.text}</blockquote>
-                    }
-                    if(block.type === 'list'){
-                        return (
-                            <ul key={index}>
-                                {block.items.map((item,i)=>(
-                                    <li key={i}>{item}</li>
-                                ))}
-                            </ul>
-                        )
-                    }
-                    if(block.type === 'video'){
-                        return(
-                            <div key={index} className={scss.video}>
-                                <iframe src={block.src} title={`video-${index}`} allowFullScreen></iframe>
-                            </div>
-                        );
-                    }
-                    return null;
+                {
+                    article.blocks.map((block,index)=>
+                    {
+                        if(block.type === 'paragraph')
+                        {
 
-                })}
+                            console.log(block)
+                            const parser = new DOMParser()
+                            const doc = parser.parseFromString(block.html, 'text/html')
+                            const tagName = doc.body.firstElementChild?.tagName.toLowerCase()
+
+                            doc.querySelectorAll('img').forEach(img =>
+                            {
+                                const data_src = img.getAttribute('data-src')
+                                if(data_src)
+                                {
+                                    img.setAttribute('src', data_src)
+                                }
+
+                                img.removeAttribute('data-src')
+                                img.removeAttribute('data-srcset')
+
+                                img.setAttribute('loading', 'lazy')
+
+                            })
+
+                            const html = doc.body.innerHTML;
+
+
+                            return tagName === 'p' ? <p key={index} dangerouslySetInnerHTML={{ __html: block.html }}></p> : <article key={index} dangerouslySetInnerHTML={{ __html: html }}></article>
+                        }
+                        if(block.type === 'heading')
+                        {
+                            return block.level=='h2'?<h2 key={index}>{block.text}</h2>:<h3 key={index}>{block.text}</h3>;
+                        }
+                        if(block.type === 'image')
+                        {
+                            return (<figure key={index}>
+                                    <img src={block.src} alt={block.caption|| article.title} loading="lazy"></img>
+                                    {block.caption &&<figcaption>{block.caption}</figcaption>}
+                                </figure>);
+                        }
+                        if(block.type === 'quote')
+                        {
+                            return <blockquote key={index}>{block.text}</blockquote>
+                        }
+                        if(block.type === 'list')
+                        {
+                            return (
+                                <ul key={index}>
+                                    {
+                                        block.items.map((item,i)=>(
+                                            <li key={i}>{item}</li>
+                                        ))
+                                    }
+                                </ul>
+                            )
+                        }
+                        if(block.type === 'video')
+                        {
+                            return(
+                                <div key={index} className={scss.video}>
+                                    <iframe src={block.src} title={`video-${index}`} allowFullScreen></iframe>
+                                </div>
+                            );
+                        }
+
+
+                        return null;
+
+                    })
+                }
             </div>
 
             {article.tags.length>0&&(
                 <div className={scss.tags}>
                     <strong>Từ khóa: </strong>
-                    {article.tags.map((tag)=>(
-                        <Link key={tag} to={`/search-news/${encodeURIComponent(tag)}`}>{tag}</Link>
-                    ))}
+                    {
+                        article.tags.map((tag)=>(
+                            <Link key={tag} to={`/search-news/${encodeURIComponent(tag)}`}>{tag}</Link>
+                        ))
+                    }
                 </div>
             )}
             {/*tin tức liên quan*/}

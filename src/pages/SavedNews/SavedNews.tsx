@@ -6,8 +6,6 @@ import scss from './SavedNews.module.scss'
 export default function SavedNews  ()
 {
 
-
-
     const [listNews, setListNews] = useState<NewsCardType[]>(()=>
     {
         const data = localStorage.getItem("saved_newss")
