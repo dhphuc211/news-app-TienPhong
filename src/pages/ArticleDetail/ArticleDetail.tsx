@@ -59,7 +59,7 @@ export default function ArticleDetail () {
                         if(block.type === 'paragraph')
                         {
 
-                            console.log(block)
+                            // console.log(block)
                             const parser = new DOMParser()
                             const doc = parser.parseFromString(block.html, 'text/html')
                             const tagName = doc.body.firstElementChild?.tagName.toLowerCase()
@@ -80,7 +80,6 @@ export default function ArticleDetail () {
                             })
 
                             const html = doc.body.innerHTML;
-
 
                             return tagName === 'p' ? <p key={index} dangerouslySetInnerHTML={{ __html: block.html }}></p> : <article key={index} dangerouslySetInnerHTML={{ __html: html }}></article>
                         }
@@ -135,7 +134,7 @@ export default function ArticleDetail () {
                             <Link key={tag} to={`/search-news/${encodeURIComponent(tag)}`}>{tag}</Link>
                         ))
                     }
-                </div>
+                    </div>
             )}
             {/*tin tức liên quan*/}
             {article.related.length>0&& (

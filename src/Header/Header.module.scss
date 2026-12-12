@@ -313,8 +313,8 @@ header{
       .text
       {
 
-          font-size: 13px;
-          font-weight: 500;
+        font-size: 13px;
+        font-weight: 500;
         position: relative;
         padding: 10px 5px;
 
@@ -327,13 +327,17 @@ header{
           {
             color: var.$c2;
           }
-        &:hover .dropdown_menu{
-          opacity: 1;
-          visibility: visible;
+
+        &:hover .dropdown_menu
+        {
+          display: block;
+          // opacity: 1;
+          // visibility: visible;
           transform: translateY(0);
 
         }
-        &:nth-last-child(-n+4) .dropdown_menu{
+        &:nth-last-child(-n+4) .dropdown_menu
+        {
           left: auto;
           right: 0;
         }
@@ -350,10 +354,11 @@ header{
       margin: 0;
       padding:  0;
       border: 1px solid var.$c12;
-      opacity: 0;
+      // opacity: 0;
+      display: none;
       // visibility: hidden;
       transform: translateY(6px);
-      z-index: 1200;
+      z-index: 1000;
 
       li {
         padding: 8px 8px;
