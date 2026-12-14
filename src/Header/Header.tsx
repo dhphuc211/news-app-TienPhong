@@ -206,26 +206,36 @@ export default function Header  ()
                                    <i className="fa-solid fa-house"></i>
                                 </li>
                                 {
-                                    Categories.map((category)=>{
+                                    Categories.map((category)=>
+                                    {
                                         const isActive= location.pathname===category.route|| category.subCategory?.some((sub)=>sub.route===location.pathname);
                                         return (
                                             //phần category khi có thêm phần subcate để menu có thể đổ xuống thấy các mục con
-                                            <li key={category.route} className={`${scss.text} ${isActive ? scss.active : ''}`} title={category.title} onClick={()=>navigate(category.route)}>
+                                            <li key={category.route} className={`${scss.text} ${isActive ? scss.active : ''}`}
+                                                title={category.title} onClick={()=>navigate(category.route)}>
+
                                                 <span>{category.title}</span>
-                                                {category.subCategory && category.subCategory.length>0 && (
-                                                    <ul className={scss.dropdown_menu}>
-                                                        {category.subCategory.map((sub)=>(
-                                                            <li key={sub.route} className={location.pathname===sub.route?scss.sub_active:''}
-                                                                onClick={(e)=>{
-                                                                    e.stopPropagation();
-                                                                    navigate(sub.route);
-                                                                }}
-                                                            >
-                                                                {sub.title}
-                                                            </li>
-                                                        ))}
-                                                    </ul>
-                                                )}
+
+                                                {
+                                                    category.subCategory && category.subCategory.length>0 &&
+                                                    (
+                                                        <ul className={scss.dropdown_menu}>
+                                                            {
+                                                                category.subCategory.map((sub)=>(
+                                                                    <li key={sub.route} className={location.pathname===sub.route?scss.sub_active:''}
+                                                                        onClick={(e)=>
+                                                                        {
+                                                                            e.stopPropagation();
+                                                                            navigate(sub.route);
+                                                                        }}
+                                                                    >
+                                                                        {sub.title}
+                                                                    </li>
+                                                                ))
+                                                            }
+                                                        </ul>
+                                                    )
+                                                }
 
                                             </li>
                                         )
