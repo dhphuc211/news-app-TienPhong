@@ -1,23 +1,16 @@
 
 import NewsFeed from "../../components/NewsFeed/NewsFeed.tsx";
 import style from "./TrangChu.module.scss";
+import CategoryPage from '../../components/CategoryPage/CategoryPage'
 
 
 export default function TrangChu  ()
 {
 
     return(
-        <>
-            <main className={style.site_body}>
-                <div className={style.container}>
-                    <NewsFeed
-                        categoryName="Tin Tức Mới Nhất"
-                        rssUrl="https://tienphong.vn/rss/home.rss"
-                    />
+        <CategoryPage slug={'moi-nhat'}/>
 
-                </div>
-            </main>
-        </>
+
     )
 }
 

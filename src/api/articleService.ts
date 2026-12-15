@@ -67,18 +67,40 @@ export const fetchArticleDetail = async (slug:string):Promise<ArticleDetailData>
     const sapo = doc.querySelector('.article__sapo, .cms-desc')?.textContent?.trim()||'';
     const author = doc.querySelector('.article__author .author, .article__author, .cms-author')?.textContent?.trim()||'';
     const pubDate = doc.querySelector('.article__time time, .article__time, time.cms-date')?.textContent?.trim()||'';
+
+    //gom tin tức liên quan lại
+    const relatedMap = new Map<string,RelatedArticle>();
+    doc.querySelectorAll('[class*="relate"] a,.inner-article a, .article__body article a, .cms-body article a').forEach((a)=>{
+        const href = a.getAttribute('href')||'';
+        const titleText = a.textContent?.trim()||a.getAttribute('title')||'';
+        if(!href||!titleText||titleText.length<15){
+            return;
+        }
+        if(!href.includes('.tpo')&&!href.includes('-post')){
+            return;
+        }
+        const route = toInterRoute(href);
+        if(!relatedMap.has(route)){
+            const wrap = a.closest('.story, li, article')||a.parentElement?.parentElement;
+            const thumbnail =wrap&&wrap.querySelectorAll('a[href*=".tpo"], a[href*="-post"]').length<=2?extractImage(wrap.querySelector('img')):'';
+            relatedMap.set(route,{title: titleText, link: route, thumbnail})
+
+        }
+
+    });
+
     //phần body của bài viết
     const bodyEl = doc.querySelector('.article__body, .cms-body');
     const blocks:ArticleBlock[] =[];
     if(bodyEl){//parse từng element trong phần thân bài viết
-        bodyEl.querySelectorAll('script, style, .banner, .ads, .article__relate, .box-relate').forEach((el)=>el.remove());
+        bodyEl.querySelectorAll('script, style, .banner, .ads, article, .story, .inner-article, .box-news,[class*=relate]').forEach((el)=>el.remove());
         Array.from(bodyEl.children).forEach((el)=>{
             const tag = el.tagName.toLowerCase();
             const img = el.querySelector('img');
             //khối hình ảnh figure, table class="picture", hoặc <p> chỉ chứa img thì lôi hình về
             if(tag==='figure'||el.classList.contains('picture')||(tag==='p'&&img&&!el.textContent?.trim())){
                 const src = extractImage(img);
-                const caption =el.querySelector('figcaption, .caption, .img-caption')?.textContent?.trim()||img?.getAttribute('alt').trim()||'';
+                const caption =el.querySelector('figcaption, .caption, .img-caption')?.textContent?.trim()||img?.getAttribute('alt')?.trim()||'';
                 if(src){
                     // nếu nó là cái src của image thì add src caption vào block
                     blocks.push({type:'image',src, caption});
@@ -121,6 +143,31 @@ export const fetchArticleDetail = async (slug:string):Promise<ArticleDetailData>
                 }
                 return;
             }
+
+            const article =Array.from(el.querySelectorAll('a[href*=".tpo"], a[href*="-post"]'));
+            if(article.length>0){ //nếu tin tức có 1 dòng link mà không có p thì đưa xuống tin tức liên quan giống hàm vừa viết ở trên
+                const clone =el.cloneNode(true) as Element;
+                clone.querySelectorAll('a').forEach((a)=>a.remove());
+                const outside=(clone.textContent||'').replace(/[\s•·\-–—:|»>]+/g, '');
+
+                if(!outside){
+                    article.forEach((a)=>{
+                        const href = a.getAttribute('href') || '';
+                        const linkTitle = a.textContent?.trim() || a.getAttribute('title')?.trim() || '';
+                        if (href && linkTitle.length >= 15) {
+                            const route = toInterRoute(href);
+                            if (!relatedMap.has(route)) {
+                                relatedMap.set(route, {title: linkTitle, link: route, thumbnail: extractImage(el.querySelector('img')),
+                                });
+                            }
+                        }
+                    });
+                    return;
+                }
+
+            }
+
+
             //đoạn văn bản thường
             const text = el.textContent?.trim()||'';
             if(text){
@@ -129,16 +176,9 @@ export const fetchArticleDetail = async (slug:string):Promise<ArticleDetailData>
         });
 
     }
+    const related: RelatedArticle[] =Array.from(relatedMap.values());
     //các tin liên quan trong phần chi tiết tin tức
     const tags = Array.from(doc.querySelectorAll('.article__tag a, .tags a')).map((a)=>a.textContent?.trim()||'').filter(Boolean);
-    const related:RelatedArticle[] = Array.from(doc.querySelectorAll('.article__relate .story, .box-relate .story')).map((story)=>{
-        const a = story.querySelector('a');
-        const titleText = story.querySelector('.story__heading a, h3 a, h2 a')?.textContent?.trim()||a?.getAttribute('title')?.trim() ||'';
-        const link = a?.getAttribute('href')||'';
-        const thumbnail = extractImage(story.querySelector('img'));
-        return {title:titleText,link,thumbnail};
-
-    }).filter((item)=>item.title&&item.link);
 
     return{title,category,categoryRoute,sapo,author,pubDate,blocks,tags,related}
 }

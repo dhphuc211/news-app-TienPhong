@@ -117,9 +117,9 @@
             margin-right: auto;
             margin-left: auto;
             margin-top: 24px;
-            margin-bottom: 64px;
-            width: 50%;
-            height: 300px;
+            margin-bottom: 24px;
+            width: 75%;
+            height: 75%;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -183,19 +183,19 @@
 
     .tags
     {
-        color: var.$c14;
+        color: var.$c1;
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
 
         a
         {
-            color: var.$c15;
+            color: black;
             text-decoration: none;
 
             &:hover
             {
-                color: rgb(255, 192, 75);
+                color: var.$c1;
                 text-decoration: underline;
             }
 
@@ -205,10 +205,55 @@
 
     .related
     {
-        color: orange;
-        h3
-        {
-            color: red;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 10px;
+        gap: 15px;
+        h3 {
+            color: var.$c1;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+        .related_list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .related_item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid var.$c12;
+            border-radius: 10px;
+            background-color: #ffffff;
+            text-decoration: none;
+            img {
+                width: 150px;
+                height: 120px;
+                flex-shrink: 0;
+                object-fit: cover;
+                border-radius: 10px;
+                border: 1px solid var.$c12;
+            }
+            h4 {
+                margin: 0;
+                font-size: 16px;
+                font-weight: 700;
+                color: var.$c8;
+            }
+
+            &:hover {
+                border-color: var.$c1;
+                background-color: rgba(255, 0, 0, 0.01);
+                box-shadow: var.$bx1;
+
+                h4 {
+                    color: var.$c1;
+                }
+            }
         }
     }
 
