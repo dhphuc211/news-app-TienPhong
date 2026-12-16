@@ -1,11 +1,19 @@
 
 @use '../styles/abstracts/variables' as var;
+@use '../styles/abstracts/mixins' as *;
 
 .footer
 {
     width: 1200px;
     height: fit-content;
     font-size: 13px;
+
+    @include responsive('mobile')
+    {
+      max-width: 750px;
+      margin: auto;
+    }
+
 
     .footer_header
     {
@@ -16,6 +24,10 @@
         border-bottom: none;
         padding: 12px 16px;
         align-items: center;
+
+
+
+
         .img_container
         {
             width: 80px;
@@ -24,6 +36,13 @@
             border-radius: 999px;
             overflow: hidden;
             border: 2px solid var.$c7;
+
+            @include responsive('mobile')
+            {
+                width: 60px;
+                height: 60px;
+            }
+
 
             img
             {
@@ -56,12 +75,19 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
+
+
+
             h4
             {
                 color: var.$c8;
                 background-color: var.$c5;
                 text-transform: uppercase;
                 font-size: 12px;
+                @include responsive('mobile')
+                {
+                    font-size: 9px;
+                }
             }
             ul
             {
@@ -74,6 +100,12 @@
                     font-size: 11px;
                     color: var.$c9;
                     cursor: pointer;
+
+                    @include responsive('mobile')
+                    {
+                        font-size: 9px;
+                    }
+
                     &:hover
                     {
                         color: var.$c2;
@@ -115,6 +147,10 @@
                 color: var.$c8;
                 text-transform: uppercase;
                 font-size: 12px;
+                @include responsive('mobile')
+                {
+                    font-size: 9px;
+                }
             }
 
             ul
@@ -122,11 +158,16 @@
                 display: flex;
                 flex-direction: column;
                 gap: 8px;
+
                 li
                 {
                     font-size: 11px;
                     line-height: 1.5;
                     color: var.$c9;
+                    @include responsive('mobile')
+                    {
+                        font-size: 9px;
+                    }
 
                     &.phone
                     {
@@ -144,9 +185,11 @@
                 flex-direction: row;
                 justify-content: space-around;
                 margin-top: 8px;
-                li{
+                li
+                {
                     cursor: pointer;
-                    a{
+                    a
+                    {
                         display: flex;
                         align-items: center;
                         text-decoration: none;
@@ -158,6 +201,10 @@
                 {
                     font-size: 18px;
                     color: var.$c10;
+                    @include responsive('mobile')
+                    {
+                        font-size: 16px;
+                    }
                     &:hover
                     {
                         color: var.$c1;
@@ -191,6 +238,11 @@
                     font-size: 13px;
                     color: var.$c9;
 
+                    @include responsive('mobile')
+                    {
+                        font-size: 10px;
+                    }
+
                     &.button
                     {
                         padding: 8px 12px;
@@ -206,10 +258,19 @@
                         border-radius: 8px;
                         cursor: pointer;
                         margin-top: 16px;
+                        border: 1px solid transparent;
 
-                        &:hover{
+                        @include responsive('mobile')
+                        {
+                            font-size: 10px;
+                            padding: 8px 2px;
+                        }
+
+                        &:hover
+                        {
                             background-color: white;
                             color: var.$c14;
+                            border: 1px solid var.$c14;
                         }
                     }
 
@@ -223,6 +284,10 @@
                     li
                     {
                         font-size: 11px;
+                        @include responsive('mobile')
+                        {
+                            font-size: 10px;
+                        }
                     }
                 }
             }

@@ -36,8 +36,8 @@ export default function BackToTop  ()
                 style={{
                     display: isVisible ? 'flex' : 'none',
                     position: "fixed",
-                    right: "2rem",
-                    bottom: "2rem",
+                    right: "1rem",
+                    bottom: "1rem",
                     borderRadius: '9999px',
                     background: '#B30000',
                     width: '40px',

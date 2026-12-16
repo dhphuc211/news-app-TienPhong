@@ -1,6 +1,7 @@
 @use '../styles/abstracts/variables' as var;
+@use '../styles/abstracts/mixins' as *;
 
-.main 
+.main
 {
     display: flex;
     flex-direction: column;
@@ -9,23 +10,35 @@
     border-left: 1px solid var.$c12;
     border-right: 1px solid var.$c12;
     justify-content: center;
-    h1 
+    h1
     {
         font-size: 100px;
         text-align: center;
         color: var.$c14;
+        @include responsive('mobile')
+        {
+            font-size: 80px;
+        }
     }
-    h2 
+    h2
     {
         font-size: 30px;
         text-align: center;
         color: var.$c9;
+        @include responsive('mobile')
+        {
+            font-size: 25px;
+        }
     }
-    p 
+    p
     {
         margin-top: 8px;
         text-align: center;
-        a 
+        @include responsive('mobile')
+        {
+            font-size: 15px;
+        }
+        a
         {
             text-decoration: none;
             color: var.$c14;

@@ -6,3 +6,26 @@
     justify-content: center;
     align-items: center;
 }
+
+
+
+$break-points: (
+    'tablet': 1024px,
+    'mobile': 768px,
+    'small-mobile': 480px
+);
+
+
+@mixin responsive($device-type)
+{
+    @if map-has-key($break-points, $device-type)
+    {
+        $value: map-get($break-points, $device-type);
+
+        @media (max-width: $value)
+        {
+            @content;
+        }
+    }
+}
+
