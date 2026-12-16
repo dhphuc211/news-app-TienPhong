@@ -7,6 +7,14 @@
     align-items: center;
 }
 
+@mixin ellipsis($val)
+{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $val;
+    overflow: hidden;
+}
+
 
 
 $break-points: (
