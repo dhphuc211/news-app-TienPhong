@@ -13,7 +13,7 @@ export interface NewsItem{
 }
 
 
-const convertItemToVariables = (item)=>
+const convertItemToVariables = (item: HTMLElement)=>
 {
     // lấy information cơ bản, domparser xử lí CDATA, lấy thumbnail, xử lí description, đẩy dữ liệu lên
     const title = item.querySelector('title')?.textContent?.trim() || '';
@@ -43,7 +43,7 @@ const convertItemToVariables = (item)=>
             }
         }
     }
-    
+
     return {title, link, pubDate, description:cleanDesciption.trim(), thumbnail,category}
 }
 

@@ -66,12 +66,12 @@ export default function Header  ()
 
         <header>
             <div className={scss.header}>
-                <div className={scss.logo}>
+                <div className={scss.logo} onClick={()=>{navigate('/')}}>
                     <div className={scss.img_container}>
                         <img src="../../public/assets/imgs/tienphong_logo.webp" alt="tienphong_logo" loading='lazy'/>
                     </div>
-                    <div className={scss.header_title}>
-                        <h1 onClick={()=>{navigate('/')}}>Tiền Phong</h1>
+                    <div className={scss.header_title} >
+                        <h1>Tiền Phong</h1>
                         <h2>cơ quan trung ương của đoàn tncs hồ chí minh</h2>
                     </div>
                 </div>
@@ -177,10 +177,10 @@ export default function Header  ()
                             <div className={scss.relate_website}>
                                 <Link to={'/'} className={scss.list}>Hotline: 0865.015.015</Link>
                                 <Link to={'/nhat-bao'} className={scss.list}>Tiền Phong Nhật báo</Link>
-                                <Link to={'/'} className={scss.list}>Sinh viên Việt Nam</Link>
-                                <Link to={'/'} className={scss.list}>Hoa Học trò</Link>
-                                <Link to={'/'} className={scss.list}>Tòa soạn</Link>
-                                <Link to={'/'} className={scss.list}>Quảng cáo</Link>
+                                <Link to={'/sinh-vien'} className={scss.list}>Sinh viên Việt Nam</Link>
+                                <Link to={'/hoa-hoc-tro'} className={scss.list}>Hoa Học trò</Link>
+                                <Link to={'/toa-soan'} className={scss.list}>Tòa soạn</Link>
+                                <Link to={'/quang-cao'} className={scss.list}>Quảng cáo</Link>
                             </div>
                             <div className={scss.lang_social}>
 

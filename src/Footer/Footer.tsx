@@ -28,7 +28,7 @@ export default function Footer  ()
                             {col.header?.title||''}
                         </h4>
                         <ul>
-                            {col.subCategory.map((item)=>(
+                            {col?.subCategory?.map((item)=>(
                                 <li key={item.route} className={item.route?scss.clickable:''} onClick={()=>handleNavigate(item.route)}>
                                     {item.title}
                                 </li>
@@ -44,20 +44,20 @@ export default function Footer  ()
                         <li><i className="fa-solid fa-location-dot"></i> D29, Phạm Văn Bạch, P.Cầu Giấy, Hà Nội</li>
                         <li className={scss.phone}><i className="fa-solid fa-phone"></i> 024.39431250</li>
                     </ul>
-                </div>  
+                </div>
                 <div className={scss.box2}>
                     <h4>liên hệ quảng cáo</h4>
                     <ul>
                         <li className={scss.phone}><i className="fa-solid fa-phone"></i> 0909.55.99.88 (Zalo)</li>
                         <li><i className="fa-solid fa-envelope"></i> booking@baotienphong.com.vn</li>
                     </ul>
-                </div>  
+                </div>
                 <div className={scss.box2}>
                     <h4>đặt mua báo in</h4>
                     <ul>
                         <li className={scss.phone}><i className="fa-solid fa-phone"></i> 0903.444.897</li>
                     </ul>
-                </div>  
+                </div>
                 <div className={scss.box2}>
                     <h4>theo dõi báo tiền phong trên</h4>
                     <ul className={scss.socials}>
@@ -70,13 +70,13 @@ export default function Footer  ()
                         ))}
 
                     </ul>
-                </div>  
+                </div>
                 <div className={`${scss.box2} ${scss.last}`}>
                     <h4>Chính sách bảo mật</h4>
                     <ul>
-                        
+
                     </ul>
-                </div>  
+                </div>
             </div>
             <div className={scss.footer_footer}>
                 <div className={scss.box3}>
@@ -95,7 +95,7 @@ export default function Footer  ()
                     </ul>
                 </div>
             </div>
-            
+
         </footer>
     )
 }

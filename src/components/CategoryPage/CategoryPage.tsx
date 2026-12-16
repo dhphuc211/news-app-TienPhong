@@ -4,11 +4,10 @@ import style from './CategoryPage.module.scss'
 import { useNews } from '../../hooks/useNews'
 import { FEEDS, RSS_BASE } from '../../api/feeds'
 import CategoryCard from './CategoryCard/CategoryCard'
+import LightError from '../../Error/LightError'
+import Loading from '../Loading/Loading'
 
 const STEP = 18
-
-
-
 
 export default function CategoryPage  ({ slug }: { slug: string })
 {
@@ -20,7 +19,7 @@ export default function CategoryPage  ({ slug }: { slug: string })
 
     if (!feed)
     {
-        return <p>Không tìm thấy chuyên mục này.</p>
+        return <LightError/>
     }
 
     const shown = news.slice(0, visibleCount)
@@ -36,8 +35,8 @@ export default function CategoryPage  ({ slug }: { slug: string })
                     <Link to={'/' + slug} className={style.badge}>Mới nhất</Link>
                 </div>
 
-                { loading && <p className={style.status}>Đang tải tin {feed.title}...</p> }
-                { error && <p className={style.status}>{error}</p> }
+                { loading && <Loading/> }
+                { error && <LightError/> }
 
                 <ul className={style.list}>
                     {
