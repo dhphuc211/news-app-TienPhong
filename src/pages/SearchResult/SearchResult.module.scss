@@ -1,5 +1,6 @@
 
 @use '../../styles/abstracts/variables' as var;
+@use '../../styles/abstracts/mixins' as *;
 
 .site_body
 {
@@ -8,6 +9,10 @@
   border-left: 1px solid var.$c12;
   border-right: 1px solid var.$c12;
 
+  @include responsive('mobile')
+  {
+     max-width: 750px;
+  }
 
     header
     {
@@ -22,6 +27,10 @@
       {
         color: var.$c8;
         font-size: 24px;
+        @include responsive('mobile')
+        {
+          font-size: 20px;
+        }
         span
         {
             color: var.$c1;
@@ -50,6 +59,11 @@
     grid-template-columns: repeat(4, 1.2fr);
     gap: 20px;
     padding: 12px 0;
+
+    @include responsive('mobile')
+    {
+      grid-template-columns: repeat(2, 1.2fr);
+    }
   }
 
   .read_more

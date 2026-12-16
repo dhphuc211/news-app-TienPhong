@@ -51,14 +51,13 @@ export default function CategoryPage  ({ slug }: { slug: string })
 
                 {
                     hasMore ?
-
                     (
                         <button type="button" className={style.more} onClick={() => setVisibleCount(visibleCount + STEP)}>
                             Xem thêm
                         </button>
                     )
                     :
-                    <h3 className={style.end_content_inform}>Bạn đã xem hết tất cả bài viết!</h3>
+                    <h3 className={style.end_content_inform} onClick={()=>window.location.href='#'}>Bạn đã xem hết tất cả bài viết!</h3>
                 }
             </div>
 
