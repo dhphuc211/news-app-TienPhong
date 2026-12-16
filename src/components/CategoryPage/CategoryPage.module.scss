@@ -183,6 +183,7 @@
                     justify-content: space-between;
                     gap: 6px;
                     min-width: 0;
+                    flex: 1;
 
                     .info_top
                     {
@@ -241,7 +242,6 @@
                                 cursor: pointer;
                                 color: var.$c1;
                                 font-size: 13px;
-
 
                                 &:hover
                                 {
