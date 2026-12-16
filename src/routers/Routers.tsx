@@ -8,6 +8,7 @@ import CategoryPage from "../components/CategoryPage/CategoryPage";
 import SavedNews from "../pages/SavedNews/SavedNews";
 import ViewedNews from "../pages/ViewedNews/ViewedNews";
 import ArticleDetail from "../pages/ArticleDetail/ArticleDetail";
+import BanDocLamBao from "../pages/BanDocLamBao/BanDocLamBao.tsx";
 
 const Category = ()=>{
     const {route=''} = useParams();
@@ -51,7 +52,12 @@ export const router = createBrowserRouter([
             {
                 path:'/bai-viet/:slug',
                 element:<ArticleDetail/>
-            },{
+            },
+            {
+                path:'/ban-doc',
+                element:<BanDocLamBao/>
+            },
+            {
                 path:':route', //đưa xuống cuối để fallback cho rss
                 element:<Category/>
             }

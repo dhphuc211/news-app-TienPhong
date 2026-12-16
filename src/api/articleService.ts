@@ -1,3 +1,6 @@
+
+import {getReaderArticle,getReaderArticleBySlug} from './readerArticleService'
+
 export type ArticleBlock = |{type:'paragraph';html:string}
     |{type:'heading';level:'h2'|'h3';text:string}
     |{type:'image';src:string;caption:string}
@@ -50,6 +53,28 @@ const extractImage = (img:Element|null):string=>{
 //hàm fetch để link tới đâu thì ta crawl tới đó đưa data về để sử dụng
 export const fetchArticleDetail = async (slug:string):Promise<ArticleDetailData> => {
     const cleanSlug = slug.replace(/^\/+/,'');
+    if(cleanSlug.startsWith('ban-doc-')){//chạy bạn đọc làm báo trước nếu phải thì đưa vào form viết báo
+        const readerPost = getReaderArticleBySlug(cleanSlug);
+        if(!readerPost){
+            throw new Error('Không tìm thấy bài viết bạn đọc này');
+        }
+
+        const blocks:ArticleBlock[]=[...readerPost.blocks];
+        const related:RelatedArticle[]=getReaderArticle().filter((item)=>item.slug!==cleanSlug).slice(0,4).map((item)=>({
+            title: item.title,
+            link: toInterRoute(item.slug),
+            thumbnail: item.thumbnail,
+        }));
+
+        if(readerPost.editHistory.length>0){ //danh sách người chỉnh sửa
+            const editor = Array.from(new Set(readerPost.editHistory.map((item)=>item.editName))).join(', ');
+            blocks.push({type:'quote',text:`Bài viết có sự đóng góp chỉnh sửa của: ${editor} (${readerPost.pubDate})`
+            });
+        }
+
+        return {title:readerPost.title,category:readerPost.category,categoryRoute: readerPost.categoryRoute, sapo: readerPost.sapo, author: readerPost.author, pubDate: readerPost.pubDate, blocks, tags: readerPost.tags, related};
+    }
+
     const response = await fetch(`/api-rss/${cleanSlug}`);//sử dụng api-rss
     if(!response.ok){
         throw new Error('Không thể tải nội dung bài viết');

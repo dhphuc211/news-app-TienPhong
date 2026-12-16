@@ -145,7 +145,7 @@ export default function BanDocLamBao() {
                     <h2 className={scss.section_title}>THÔNG TIN CÁ NHÂN</h2>
                         {AUTHOR_FIELD.map((field)=>(
                             <div key={field.name} className={scss.field}>
-                                <label>{field.label}</label>
+                                <label>{field.label} {'required' in field && field.required&&<span>*</span>}</label>
                                 <input type={field.type} placeholder={field.placeholder} name={field.name} value={form[field.name]} onChange={handleChange}></input>
                             </div>
                         ))}
