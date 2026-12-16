@@ -158,26 +158,6 @@
             margin-top: 16px;
         }
 
-        ul
-        {
-            li
-            {
-
-            }
-        }
-
-
-        div
-        {
-            iframe
-            {
-
-            }
-        }
-
-
-
-
     }
 
 
@@ -190,12 +170,12 @@
 
         a
         {
-            color: black;
+            color: var.$c8;
             text-decoration: none;
 
             &:hover
             {
-                color: var.$c1;
+                color: var.$c15;
                 text-decoration: underline;
             }
 
@@ -228,7 +208,7 @@
             padding: 15px;
             border: 1px solid var.$c12;
             border-radius: 10px;
-            background-color: #ffffff;
+            background-color: var.$c5;
             text-decoration: none;
             img {
                 width: 150px;
@@ -247,7 +227,6 @@
 
             &:hover {
                 border-color: var.$c1;
-                background-color: rgba(255, 0, 0, 0.01);
                 box-shadow: var.$bx1;
 
                 h4 {

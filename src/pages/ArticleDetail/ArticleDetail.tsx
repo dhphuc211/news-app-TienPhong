@@ -1,8 +1,10 @@
 
 import {useEffect,useState} from 'react';
 import {fetchArticleDetail,toInterRoute,type ArticleDetailData} from '../../api/articleService'
-import {Link,useNavigate,useParams} from 'react-router-dom';
+import {Link,useParams} from 'react-router-dom';
 import scss from './ArticleDetail.module.scss';
+import Loading from '../../components/Loading/Loading';
+import NotFound from '../../components/NotFound/NotFound';
 
 export default function ArticleDetail () {
     const {slug=''}=useParams();
@@ -10,30 +12,31 @@ export default function ArticleDetail () {
     const [loading,setLoading]=useState<boolean>(true);
     const [error,setError]=useState<string>('');
 
-    const navigate = useNavigate()
-
-
-
-
     useEffect(()=>{
         if(!slug){
             return;
         }
-        setLoading(true);
-        setError('');
-        window.scrollTo({top:0, behavior: 'smooth'});
-        // fetch data ra
-        fetchArticleDetail(slug).then((data)=>setArticle(data))
-            .catch((error)=>setError(error.message||'Không thể tải bài viết'))
-            .finally(()=>setLoading(false));
+
+        const fetch = ()=>
+        {
+            setLoading(true);
+            setError('');
+            window.scrollTo({top:0, behavior: 'smooth'});
+            // fetch data ra
+            fetchArticleDetail(slug).then((data)=>setArticle(data))
+                .catch((error)=>setError(error.message||'Không thể tải bài viết'))
+                .finally(()=>setLoading(false));
+        }
+
+        fetch()
 
     },[slug]);
     //loading và error dể thông báo trực tiếp
     if(loading) {
-        return <p className={scss.status}>Đang tải bài viết...</p>;
+        return <Loading/>;
     }
     if(error||!article){
-        return <p className={scss.status}>{error||"Không tìm thấy bài viết"}</p>
+        return <NotFound/>
     }
     return(
         /*trong phần dùng api-rss để fetch dữ liệu về thì có bao nhiêu scss bấy nhiêu

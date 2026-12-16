@@ -6,11 +6,14 @@ import NewsCard from '../../components/NewsCard/NewsCard'
 import { useParams } from 'react-router-dom'
 import { useMemo, useState } from 'react'
 import { normalizeText } from '../../utils/text'
+import NotFound from '../../components/NotFound/NotFound'
+import Loading from '../../components/Loading/Loading'
 
 const maxElementPerPage = 12
 
 export default function SearchResult  ()
 {
+
     const news: NewsItem[] = useSelector(state => state.news.news)
     const isLoading: boolean = useSelector(state => state.news.isLoading)
 
@@ -49,7 +52,7 @@ export default function SearchResult  ()
         <>
             {
                 isLoading ?
-                <p>Đang tải dữ liệu...</p>:
+                <Loading/>:
                 (
                     <main className={scss.site_body}>
                         <header>
@@ -69,12 +72,16 @@ export default function SearchResult  ()
                                     ))
                                 }
                             </div> :
-                            <div className={scss.not_found_title}>Không tìm thấy bài viết</div>
+                            // <div className={scss.not_found_title}>Không tìm thấy bài viết</div>
+                            <NotFound/>
                         }
                         {
-                            (filter_news.length === renderNews.length) ?
-                            <h3 className={scss.end_content_inform}>Bạn đã xem hết tất cả bài viết!</h3> :
-                            <button className={scss.read_more} onClick={loadMore}>Xem thêm</button>
+                            renderNews.length > 0 &&
+                            (
+                                (filter_news.length === renderNews.length) ?
+                                <h3 className={scss.end_content_inform}>Bạn đã xem hết tất cả bài viết!</h3> :
+                                <button className={scss.read_more} onClick={loadMore}>Xem thêm</button>
+                            )
                         }
                     </main>
                 )
