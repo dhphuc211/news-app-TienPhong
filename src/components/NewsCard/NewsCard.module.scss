@@ -1,13 +1,8 @@
 
 @use '../../styles/abstracts/variables' as var;
+@use '../../styles/abstracts/mixins' as *;
 
-@mixin ellipsis($val)
-{
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: $val;
-    overflow: hidden;
-}
+
 
 .card
 {
