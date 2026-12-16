@@ -117,5 +117,5 @@ export const FEEDS: Record<string, { title: string; file: string }> = {
     'media':{title:'Media',file:'media-412.rss'},
     'tet-viet':{title:'Tết Việt',file:'tet-viet-416.rss'},
     'dinh-chinh':{title:'Đính chính',file:'dinh-chinh-476.rss'},
-    'moi-nhat': { title: 'Mới nhất', file: 'home.rss'}
+    'moi-nhat': { title: 'Tin tức mới nhất', file: 'home.rss'}
 }

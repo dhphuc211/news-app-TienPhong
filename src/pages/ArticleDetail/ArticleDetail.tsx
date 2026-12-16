@@ -87,11 +87,11 @@ export default function ArticleDetail () {
 
                             as.forEach(a=>
                             {
-                                const href = a?.href
-                                const targetRoute = toInterRoute(href ?? "")
-                                if(a?.href)
+                                const href = a.getAttribute('href')||'';
+
+                                if(href && !href.startsWith('#'))
                                 {
-                                    a.href = targetRoute
+                                    a.setAttribute('href', toInterRoute(href));
                                 }
                             })
                             // console.log(href)
